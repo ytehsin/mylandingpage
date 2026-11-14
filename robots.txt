@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /workspace/
+
+Sitemap: https://yasirtehsin.com/sitemap.xml
