@@ -165,7 +165,6 @@ def article(p, others):
         <div class="post-body">
 {p['body']}
         </div>
-        <p class="post-note">Written with AI assistance. Reviewed by Yasir Tehsin before publishing.</p>
       </div>
     </div>
   </article>{more}"""
