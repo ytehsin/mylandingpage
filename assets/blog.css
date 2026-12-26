@@ -39,3 +39,9 @@
   .post-body h2 { font-size: 28px; margin-top: 48px; }
   .word-pair { padding: 24px; }
 }
+
+.post-body blockquote { margin: 32px 0 0; padding-left: 28px; border-left: 3px solid var(--accent); font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+.table-scroll { overflow-x: auto; }
+.post-body table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 17px; }
+.post-body th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.post-body th, .post-body td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); }

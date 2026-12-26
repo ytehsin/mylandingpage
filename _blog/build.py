@@ -5,10 +5,13 @@ Each file in _blog/posts is named YYYY-MM-DD-slug.html. It starts with
 "key: value" lines (title, description, kind), then a blank line, then the
 article body as HTML. The script writes blog/, feed.xml and sitemap.xml.
 GitHub Pages does not serve folders that start with an underscore.
+
+To preview unpublished posts too, pass their folder: build.py path/to/drafts
 """
 import html
 import json
 import re
+import sys
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -222,7 +225,8 @@ def write(rel, text):
 
 
 if __name__ == "__main__":
-    posts = sorted((load(f) for f in (ROOT / "_blog/posts").glob("*.html")),
+    folders = [ROOT / "_blog/posts", *map(Path, sys.argv[1:])]
+    posts = sorted((load(f) for folder in folders for f in folder.glob("*.html")),
                    key=lambda p: (p["date"], p["slug"]), reverse=True)
     if not posts:
         raise SystemExit("No posts found")
