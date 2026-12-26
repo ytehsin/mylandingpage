@@ -1,0 +1,68 @@
+title: We type in Hinglish. AI gets a little weaker.
+search_title: Hinglish and AI: why chatbots get weaker when we mix languages
+description: Researchers gave AI models the same tasks in English and in mixed, romanised Indian languages. The more we mix, the more they slip.
+kind: Hindi in AI
+
+<p>“Yeh loan ke liye mujhe kya karna padega?”</p>
+
+<p>You understood that. So did I. Nobody in Delhi would even notice that it is two languages in one line.</p>
+
+<p>But AI notices.</p>
+
+<p>That line comes from <a href="https://arxiv.org/html/2606.30790v1">a 2026 research paper</a>. The researchers wanted to know one thing: does AI still follow instructions when we type the way we actually type?</p>
+
+<h2>What did they do?</h2>
+
+<p>They took tasks in English. Then they rewrote them by mixing in Hindi, Bengali, Gujarati or Tamil, all in Roman letters.</p>
+
+<p>They did it at three levels: a little mixing, more mixing, and a lot.</p>
+
+<h2>What happened?</h2>
+
+<p>The scores went down.</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Model</th><th>English</th><th>Heavy mixing</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Opus 4.6</td><td>68.7%</td><td>61.2%</td></tr>
+    <tr><td>Sarvam-30B</td><td>64.2%</td><td>56.1%</td></tr>
+    <tr><td>Gemini 3.5 Flash</td><td>61.4%</td><td>54.1%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>These are averages across the tasks and all four languages. Each of these models lost 7 to 8 points. Even Sarvam, which is built in India.</p>
+
+<p>Hindi did the best of the four. The researchers think that is because models have seen more Hindi in their training.</p>
+
+<h2>It also changes the language on you</h2>
+
+<p>You ask in Hinglish. It replies in English.</p>
+
+<p>The paper measured this too. One older open model, LLaMA-3.1-8B, went back to English 99.7% of the time. Sarvam did it only 26.1% of the time.</p>
+
+<p>So the Indian model didn’t win on accuracy. But it was much better at staying in the conversation.</p>
+
+<h2>Why is Hinglish so hard?</h2>
+
+<p>One possible reason is spelling. Hinglish has no rules.</p>
+
+<div class="word-pair">
+  <p><span lang="hi">मैं</span> I</p>
+  <p><span lang="hi">में</span> in</p>
+</div>
+
+<p>In Devanagari, these are two different words. In Roman letters, many of us type “main” or “mein” for both, and trust the other person to understand.</p>
+
+<p>The other person does. They grew up with it.</p>
+
+<h2>If your product talks to Indians</h2>
+
+<p>Don’t test your chatbot only in clean English and textbook Hindi. Very few customers write like that.</p>
+
+<p>Take real messages, with permission and with the names removed. Test it on those.</p>
+
+<p>And check one more thing. When a customer writes in Hinglish, does your bot answer in Hinglish?</p>
+
+<p>We don’t switch languages because we are confused. We do it because we are comfortable.</p>

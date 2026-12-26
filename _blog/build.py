@@ -2,7 +2,8 @@
 """Builds the blog: python3 _blog/build.py
 
 Each file in _blog/posts is named YYYY-MM-DD-slug.html. It starts with
-"key: value" lines (title, description, kind), then a blank line, then the
+"key: value" lines (title, description, kind, and optionally search_title, the
+title search engines show), then a blank line, then the
 article body as HTML. The script writes blog/, feed.xml and sitemap.xml.
 GitHub Pages does not serve folders that start with an underscore.
 
@@ -18,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://yasirtehsin.com"
-HOME_LASTMOD = "2026-11-14"
+HOME_LASTMOD = "2026-12-26"
 BLOG_TITLE = "Notes on Hindi, localization and AI"
 BLOG_DESC = "Short, practical notes on Hindi localization and what AI gets right and wrong in Hindi, by English–Hindi translator Yasir Tehsin."
 esc = html.escape
@@ -42,17 +43,18 @@ def load(path):
     }
 
 
-def page(title, desc, url, main, ld, og_type):
+def page(title, desc, url, main, ld, og_type, search_title=None):
     data = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} | Yasir Tehsin</title>
+<title>{esc(search_title or title)} | Yasir Tehsin</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="{url}">
+<meta name="robots" content="max-image-preview:large">
 <link rel="alternate" type="application/rss+xml" title="{esc(BLOG_TITLE)}" href="/feed.xml">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{esc(title)}">
@@ -123,7 +125,27 @@ def page(title, desc, url, main, ld, og_type):
 """
 
 
-def article(p):
+def rows(posts):
+    return "\n".join(
+        f"""        <a href="/blog/{p['slug']}/"><span class="kind">{esc(p['kind'])}</span><span class="title">{esc(p['title'])}</span><span class="where">{p['nice']}</span></a>"""
+        for p in posts)
+
+
+def article(p, others):
+    more = f"""
+
+  <section class="section grey writing">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Read next</p>
+        <h2>More small words, more big mistakes.</h2>
+        <a class="btn btn--ghost" href="/blog/">All posts →</a>
+      </div>
+      <div class="articles">
+{rows(others)}
+      </div>
+    </div>
+  </section>""" if others else ""
     main = f"""  <article>
     <header class="post-head">
       <div class="wrap">
@@ -144,24 +166,25 @@ def article(p):
 {p['body']}
         </div>
         <p class="post-note">Written with AI assistance. Reviewed by Yasir Tehsin before publishing.</p>
-        <a class="btn btn--ghost" href="/blog/">← All posts</a>
       </div>
     </div>
-  </article>"""
-    ld = {
-        "@context": "https://schema.org", "@type": "BlogPosting",
+  </article>{more}"""
+    post = {
+        "@type": "BlogPosting",
         "headline": p["title"], "description": p["description"],
         "datePublished": str(p["date"]), "url": p["url"], "mainEntityOfPage": p["url"],
         "inLanguage": "en", "image": f"{SITE}/assets/img/yasir-tehsin.jpg",
         "author": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Yasir Tehsin", "url": f"{SITE}/"},
     }
-    return page(p["title"], p["description"], p["url"], main, ld, "article")
+    crumbs = [("Home", f"{SITE}/"), ("Blog", f"{SITE}/blog/"), (p["title"], p["url"])]
+    ld = {"@context": "https://schema.org", "@graph": [post, {
+        "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": u}
+            for i, (n, u) in enumerate(crumbs, 1)]}]}
+    return page(p["title"], p["description"], p["url"], main, ld, "article", p.get("search_title"))
 
 
 def listing(posts):
-    rows = "\n".join(
-        f"""        <a href="/blog/{p['slug']}/"><span class="kind">{esc(p['kind'])}</span><span class="title">{esc(p['title'])}</span><span class="where">{p['nice']}</span></a>"""
-        for p in posts)
     new = posts[0]
     main = f"""  <section class="hero">
     <div class="wrap">
@@ -191,7 +214,7 @@ def listing(posts):
         <a class="btn btn--ghost" href="/feed.xml">Follow by RSS →</a>
       </div>
       <div class="articles">
-{rows}
+{rows(posts)}
       </div>
     </div>
   </section>"""
@@ -230,8 +253,9 @@ if __name__ == "__main__":
                    key=lambda p: (p["date"], p["slug"]), reverse=True)
     if not posts:
         raise SystemExit("No posts found")
-    for p in posts:
-        write(f"blog/{p['slug']}/index.html", article(p))
+    for i, p in enumerate(posts):
+        others = (posts[i + 1:] + posts[:i])[:3]
+        write(f"blog/{p['slug']}/index.html", article(p, others))
     write("blog/index.html", listing(posts))
     write("feed.xml", feed(posts))
     write("sitemap.xml", sitemap(posts))
