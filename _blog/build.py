@@ -74,14 +74,27 @@ def page(title, desc, url, main, ld, og_type):
       <a href="/#domains">Domains</a>
       <a href="/#work">Work</a>
       <a href="/#tools">Tools</a>
+      <a href="/#writing">Writing</a>
       <a href="/blog/">Blog</a>
-      <a class="btn btn--primary" href="/#contact">Get a quote</a>
+      <a class="btn btn--primary" href="#contact">Get a quote</a>
     </nav>
   </div>
 </header>
 
 <main>
 {main}
+
+  <section class="dark cta" id="contact">
+    <div class="wrap">
+      <h2>Have Hindi that needs to be right?</h2>
+      <p>Send me the brief or a sample file, under your NDA if you need. I reply within one working day, IST.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="mailto:yasirtehsin@gmail.com?subject=Hindi%20project%20enquiry">Email me →</a>
+        <a class="btn btn--ghost" href="https://wa.me/918368691849" rel="noopener">WhatsApp</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/yasirtehsin/" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -93,6 +106,7 @@ def page(title, desc, url, main, ld, og_type):
       <a href="https://www.proz.com/profile/3677674" rel="noopener">ProZ</a>
       <a href="https://github.com/ytehsin" rel="noopener">GitHub</a>
       <a href="https://www.upwork.com/freelancers/~01b1eea60939ad7a9d" rel="noopener">Upwork</a>
+      <a href="https://www.rekhta.org/poets/yasir-tahsin/all" rel="noopener">Rekhta</a>
     </nav>
   </div>
 </footer>
@@ -107,20 +121,29 @@ def page(title, desc, url, main, ld, og_type):
 
 
 def article(p):
-    main = f"""  <article class="post">
-    <header>
-      <p class="eyebrow">{esc(p['kind'])}</p>
-      <h1>{esc(p['title'])}</h1>
-      <p class="post-meta">Yasir Tehsin · <time datetime="{p['date']}">{p['nice']}</time> · {p['minutes']} min read</p>
+    main = f"""  <article>
+    <header class="post-head">
+      <div class="wrap">
+        <p class="eyebrow">{esc(p['kind'])}</p>
+        <h1>{esc(p['title'])}</h1>
+        <p class="sub">{esc(p['description'])}</p>
+        <p class="post-meta"><time datetime="{p['date']}">{p['nice']}</time> · {p['minutes']} min read</p>
+      </div>
     </header>
-    <div class="post-body">
+    <div class="wrap post-grid">
+      <aside class="post-author">
+        <img src="/assets/img/yasir-tehsin.jpg" width="880" height="1120" alt="Yasir Tehsin" loading="lazy">
+        <b>Yasir Tehsin</b>
+        <span>English → Hindi translator &amp; AI trainer · New Delhi</span>
+      </aside>
+      <div>
+        <div class="post-body">
 {p['body']}
+        </div>
+        <p class="post-note">Written with AI assistance. Reviewed by Yasir Tehsin before publishing.</p>
+        <a class="btn btn--ghost" href="/blog/">← All posts</a>
+      </div>
     </div>
-    <p class="post-note">Written with AI assistance. Reviewed by Yasir Tehsin before publishing.</p>
-    <aside class="post-author">
-      <p>Yasir Tehsin is an English–Hindi translator and AI trainer in New Delhi.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="/#contact">Get a quote →</a><a class="btn btn--ghost" href="/blog/">All posts</a></div>
-    </aside>
   </article>"""
     ld = {
         "@context": "https://schema.org", "@type": "BlogPosting",
@@ -136,11 +159,34 @@ def listing(posts):
     rows = "\n".join(
         f"""        <a href="/blog/{p['slug']}/"><span class="kind">{esc(p['kind'])}</span><span class="title">{esc(p['title'])}</span><span class="where">{p['nice']}</span></a>"""
         for p in posts)
-    main = f"""  <section class="section blog-list">
+    new = posts[0]
+    main = f"""  <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Blog</p>
-      <h1>{esc(BLOG_TITLE)}</h1>
-      <p class="lede">What breaks when products go into Hindi, how to fix it, and what new AI tools mean for the language.</p>
+      <div>
+        <p class="eyebrow">Blog · Hindi, localization and AI</p>
+        <h1>Small words. <span class="accent">Big mistakes.</span></h1>
+        <p class="sub">Stories about language, and what happens when it goes wrong.</p>
+        <p class="body">Real stories from India and around the world: signboards, films, apps and AI. What went wrong, why it happened, and what to check in your own product.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/blog/{new['slug']}/">Read the latest →</a>
+          <a class="btn btn--ghost" href="#posts">All posts</a>
+        </div>
+      </div>
+      <figure class="photo-card">
+        <img src="/assets/img/yasir-tehsin.jpg" width="880" height="1120" alt="Yasir Tehsin, English–Hindi translator" fetchpriority="high">
+        <figcaption><b>Yasir Tehsin</b><span>English → Hindi translator &amp; AI trainer · New Delhi</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section grey writing" id="posts">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">All posts</p>
+        <h2>Short reads on Hindi, localization and AI.</h2>
+        <p>Most take a minute or two. Sources are linked in each post.</p>
+        <a class="btn btn--ghost" href="/feed.xml">Follow by RSS →</a>
+      </div>
       <div class="articles">
 {rows}
       </div>
