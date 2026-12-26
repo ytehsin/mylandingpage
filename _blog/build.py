@@ -210,7 +210,7 @@ def listing(posts):
         <p class="eyebrow">All posts</p>
         <h2>Short reads on Hindi, localization and AI.</h2>
         <p>Most take a minute or two. Sources are linked in each post.</p>
-        <a class="btn btn--ghost" href="/feed.xml">Follow by RSS →</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/yasirtehsin/" rel="noopener">Follow me on LinkedIn →</a>
       </div>
       <div class="articles">
 {rows(posts)}
